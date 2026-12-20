@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika UNIRA — Modern Tech Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#030712',
+                            card: '#0b1120',
+                            border: 'rgba(148, 163, 184, 0.14)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Tech Grid Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glow Effects */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), rgba(59, 130, 246, 0.10) 35%, transparent 70%);
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.25);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+    <!-- Background Ambient Grid & Glow -->
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+    <div class="fixed top-0 left-0 right-0 h-[600px] hero-glow pointer-events-none z-0"></div>
+
+    <!-- Navbar (Floating Glass) -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+        <nav class="max-w-6xl mx-auto rounded-2xl bg-slate-950/70 backdrop-blur-xl border border-white/10 px-6 py-3.5 flex items-center justify-between shadow-2xl">
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/25 group-hover:scale-105 transition">
+                    <span class="font-mono font-bold text-white text-sm">&lt;/&gt;</span>
+                </div>
+                <div>
+                    <span class="font-bold text-white tracking-tight text-base block leading-none">Informatika</span>
+                    <span class="text-[11px] font-mono text-sky-400 tracking-wider">UNIRA</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#beranda" class="hover:text-sky-400 transition">Beranda</a>
+                <a href="#informasi" class="hover:text-sky-400 transition">Fokus Program</a>
+                <a href="#keunggulan" class="hover:text-sky-400 transition">Ekosistem</a>
+                <a href="#kontak" class="hover:text-sky-400 transition">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#informasi" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold bg-white text-slate-950 px-4 py-2 rounded-xl hover:bg-sky-300 transition shadow-lg shadow-white/5">
+                    Jelajahi
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
+                <!-- Mobile Toggle -->
+                <button id="menuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10" aria-label="Buka menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-slate-950/95 backdrop-blur-xl border border-white/10 p-4 flex flex-col gap-3 text-sm font-medium">
+            <a href="#beranda" class="px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200">Beranda</a>
+            <a href="#informasi" class="px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200">Fokus Program</a>
+            <a href="#keunggulan" class="px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200">Ekosistem</a>
+            <a href="#kontak" class="px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200">Kontak</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative z-10 pt-36 pb-20 md:pt-44 md:pb-28 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Status Pill -->
+            <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-mono mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
+                </span>
+                Program Studi Informatika • Universitas Madura
+            </div>
+
+            <h1 class="reveal text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+                Rancang Teknologi.<br>
+                <span class="bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                    Bangun Masa Depan Digital.
+                </span>
+            </h1>
+
+            <p class="reveal text-slate-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+                Selamat datang di <strong class="text-slate-200">Informatika UNIRA</strong>. Tempat belajar rekayasa web modern, manajemen basis data, dan kecerdasan bisnis berbasis data nyata.
+            </p>
+
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#informasi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold px-7 py-3.5 rounded-xl hover:from-sky-400 hover:to-blue-500 transition shadow-lg shadow-sky-500/25">
+                    Lihat Informasi Program
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+                <a href="#keunggulan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 border border-white/10 text-slate-200 font-semibold px-7 py-3.5 rounded-xl hover:bg-white/10 transition">
+                    <span class="font-mono text-sky-400">$</span> explore --tech
+                </a>
+            </div>
+
+            <!-- Interactive Code Terminal Preview -->
+            <div class="reveal mt-16 max-w-3xl mx-auto rounded-2xl bg-slate-950/80 border border-white/10 overflow-hidden shadow-2xl text-left">
+                <div class="flex items-center gap-2 px-4 py-3 bg-white/[0.03] border-b border-white/10">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                    <span class="ml-3 text-xs font-mono text-slate-400">informatika-unira.config.js</span>
+                </div>
+                <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                    <p><span class="text-purple-400">const</span> <span class="text-sky-300">informatika</span> = {</p>
+                    <p class="pl-5">kampus: <span class="text-emerald-300">'Universitas Madura (UNIRA)'</span>,</p>
+                    <p class="pl-5">fokus: [<span class="text-emerald-300">'Pemrograman Web'</span>, <span class="text-emerald-300">'Database'</span>, <span class="text-emerald-300">'Bisnis Inteligensi'</span>],</p>
+                    <p class="pl-5">visi: <span class="text-emerald-300">'Inovatif, Adaptif, &amp; Berbasis Solusi Digital'</span>,</p>
+                    <p class="pl-5">status: <span class="text-amber-300">true</span> <span class="text-slate-500">// siap berkarya di 2026</span></p>
+                    <p>};</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Program Cards -->
+    <section id="informasi" class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Kurikulum Inti</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">Informasi Program</h2>
+            <p class="text-slate-400">Tiga pilar keilmuan utama untuk membekali mahasiswa menghadapi kebutuhan industri teknologi modern.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="reveal glass-card rounded-2xl p-7 flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/20 flex items-center justify-center mb-6 text-sky-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Pemrograman Web</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                    Mempelajari pembuatan website responsif dan interaktif menggunakan HTML, CSS, JavaScript, serta framework web modern.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">HTML5</span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">Tailwind</span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">JavaScript</span>
+                </div>
+                <button onclick="openModal('web')" class="text-sm font-semibold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1.5 group w-fit">
+                    Detail materi
+                    <span class="group-hover:translate-x-1 transition">→</span>
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="reveal glass-card rounded-2xl p-7 flex flex-col" style="transition-delay: 80ms;">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center mb-6 text-indigo-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Database</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                    Mempelajari pengelolaan data terstruktur, perancangan ERD yang efisien, normalisasi, dan query menggunakan MySQL.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">MySQL</span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">ERD</span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">SQL Query</span>
+                </div>
+                <button onclick="openModal('db')" class="text-sm font-semibold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1.5 group w-fit">
+                    Detail materi
+                    <span class="group-hover:translate-x-1 transition">→</span>
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="reveal glass-card rounded-2xl p-7 flex flex-col" style="transition-delay: 160ms;">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/20 flex items-center justify-center mb-6 text-emerald-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Bisnis Inteligensi</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
+                    Mempelajari pengolahan data mentah menjadi visualisasi dan insight strategis untuk mendukung pengambilan keputusan.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">Analytics</span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">Dashboard</span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">Data Mining</span>
+                </div>
+                <button onclick="openModal('bi')" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 group w-fit">
+                    Detail materi
+                    <span class="group-hover:translate-x-1 transition">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento / Ecosystem Highlight -->
+    <section id="keunggulan" class="relative z-10 max-w-6xl mx-auto px-6 pb-24">
+        <div class="reveal glass-card rounded-3xl p-8 md:p-12 border border-white/10 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-72 h-72 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center relative z-10">
+                <div class="md:col-span-2">
+                    <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Ekosistem Belajar</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mt-2 mb-3">Dari Teori Langsung ke Proyek Nyata</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Setiap mata kuliah dirancang berkesinambungan—mulai dari merancang antarmuka modern, menghubungkannya ke database relasional, hingga menyajikan laporan analitik siap pakai.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-4 text-center">
+                        <div class="text-2xl font-extrabold text-white font-mono">100%</div>
+                        <div class="text-xs text-slate-400 mt-1">Berbasis Praktik</div>
+                    </div>
+                    <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-4 text-center">
+                        <div class="text-2xl font-extrabold text-sky-400 font-mono">24/7</div>
+                        <div class="text-xs text-slate-400 mt-1">Akses Belajar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="relative z-10 border-t border-white/10 bg-slate-950/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-sky-400">&lt;/&gt;</span>
+                <span>&copy; 2026 <strong class="text-slate-200">Informatika UNIRA</strong>. Dibuat untuk Tugas Mandiri PBP.</span>
+            </div>
+            <div class="flex items-center gap-6 font-mono text-xs">
+                <a href="#beranda" class="hover:text-sky-400 transition">↑ Kembali ke Atas</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Program -->
+    <div id="detailModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <h4 id="modalTitle" class="text-xl font-bold text-white"></h4>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10">✕</button>
+            </div>
+            <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+            <div class="bg-slate-950/70 rounded-xl p-4 border border-white/10 mb-6">
+                <p class="text-xs font-mono text-sky-400 mb-2">Yang Dipelajari:</p>
+                <ul id="modalList" class="text-sm text-slate-300 space-y-1.5 list-disc list-inside"></ul>
+            </div>
+            <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal Data
+        const programData = {
+            web: {
+                title: 'Pemrograman Web',
+                desc: 'Fokus membangun antarmuka dan logika aplikasi web yang cepat, responsif, dan ramah pengguna di berbagai perangkat.',
+                items: [
+                    'Struktur semantik HTML5 & aksesibilitas',
+                    'Layout modern dengan Flexbox, Grid, & Tailwind CSS',
+                    'Interaktivitas dinamis menggunakan JavaScript DOM'
+                ]
+            },
+            db: {
+                title: 'Database',
+                desc: 'Mengelola penyimpanan data yang aman, terstruktur, dan mudah diakses untuk mendukung sistem informasi skala kecil hingga besar.',
+                items: [
+                    'Perancangan Entity Relationship Diagram (ERD)',
+                    'Normalisasi tabel untuk menghindari redundansi data',
+                    'Implementasi & optimasi query menggunakan MySQL'
+                ]
+            },
+            bi: {
+                title: 'Bisnis Inteligensi',
+                desc: 'Mengubah kumpulan data mentah menjadi wawasan yang bernilai strategis untuk membantu organisasi mengambil keputusan lebih tepat.',
+                items: [
+                    'Pengolahan & pembersihan data (Data Preprocessing)',
+                    'Visualisasi KPI dalam bentuk dashboard interaktif',
+                    'Analisis tren untuk prediksi bisnis'
+                ]
+            }
+        };
+
+        function openModal(key) {
+            const data = programData[key];
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+            const list = document.getElementById('modalList');
+            list.innerHTML = data.items.map(item => `<li>${item}</li>`).join('');
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') closeModal();
+        });
+    </script>
+</body>
+</html>
